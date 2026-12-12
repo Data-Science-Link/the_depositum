@@ -1,0 +1,593 @@
+{
+  "description": "Fingerprints taken from the legacy **N** Douay-Rheims Markdown immediately before the issue #50 citation-prefix reformat. body_sha256 is SHA-256 of chapter:verse:exact_wording lines. refs_sha256 is SHA-256 of the chapter:verse inventory (including gaps and verses that do not start at 1). tokens are whitespace-separated words of verse wording only. non_verse_sha256 is SHA-256 of every line that does not start with **, so frontmatter, headings, the table of contents, and chapter rules are locked.",
+  "books": 73,
+  "chapters": 1334,
+  "verses": 35734,
+  "tokens": 888414,
+  "by_book": {
+    "Genesis": {
+      "chapters": 50,
+      "verses": 1530,
+      "tokens": 36273,
+      "body_sha256": "ff9379bc98eabdd0708082812360e270fdd3f6a05e19bdf2d73cdc2f3b3cd6be",
+      "refs_sha256": "d0a48b5c293ce494ff388e4a7a39c8a5839c4ff8831dc866116f23259f482450",
+      "non_verse_sha256": "e7efeccffc0373f8304217880da70b02d54ccaad719c94792a04ba15ebcd7fa9"
+    },
+    "Exodus": {
+      "chapters": 40,
+      "verses": 1192,
+      "tokens": 29977,
+      "body_sha256": "77f4428335405dc3c6924ae9846d8e9dbb05b1ce6e5abb06c931c237dc26788c",
+      "refs_sha256": "fa68ab452e57e6db71e463f6bcab50e03838178a75b1e839435a45408aa48e6f",
+      "non_verse_sha256": "2b665fe5b8d459b5dc0d3688bdf0653408d54bf8cfa6c3a614ea838f6cca9a50"
+    },
+    "Leviticus": {
+      "chapters": 27,
+      "verses": 858,
+      "tokens": 21701,
+      "body_sha256": "a739cdebff311cbc14a90c30e89b1636a3e621467d65240e0d3b1f31f59b2734",
+      "refs_sha256": "572eb87446629d566f6baad93e12b8d6889f531036b4f5bdca4dde677ab7aca5",
+      "non_verse_sha256": "029b4807e889df78adee553ace5f52a3cbe4fcc8d5db590cd3338a696f19b09c"
+    },
+    "Numbers": {
+      "chapters": 36,
+      "verses": 1288,
+      "tokens": 29694,
+      "body_sha256": "91d638e254fe8bd9305b649464a65861f2cd81b142b1ee11b4b161116c68b5eb",
+      "refs_sha256": "a9c4b5bf80de5fbb21d8577bb19ef7f250b2e424b3155b9937f45e069e72caf5",
+      "non_verse_sha256": "2170e7457dfbae1209b02ecbe3e64bcabcd9cc65fd5faf964cd95130ad82d712"
+    },
+    "Deuteronomy": {
+      "chapters": 34,
+      "verses": 958,
+      "tokens": 27021,
+      "body_sha256": "02f911117524a71c7bf529099d70af75dd7b87b1c62b3f1285ea853d1eecc12f",
+      "refs_sha256": "d936bc02f33f40aa9a5537de832158a5df28c0ab15e5c91991d7c6aa45645a15",
+      "non_verse_sha256": "6be37356768462d31c2c8c34e9215392c7645d297848ffd666b57d663a3099bb"
+    },
+    "Joshua": {
+      "chapters": 24,
+      "verses": 656,
+      "tokens": 17835,
+      "body_sha256": "3900fa7dfcc9459b4b1a7fe9b7e828b05734a6ffd8be0fa15c3e97b426835b96",
+      "refs_sha256": "e1e3812d968c805abb216fdfa2e63d9a6c10c118baada996ad39d487b973f052",
+      "non_verse_sha256": "12d76382d019a96a1b93aa1e4c54a92229baff7923d1448ba7f7ef15b3640d9c"
+    },
+    "Judges": {
+      "chapters": 21,
+      "verses": 618,
+      "tokens": 18611,
+      "body_sha256": "0957f1b30333dde6fe8e4cb135aa21b9a6f4d90524f4bcce33bd169e25ea6019",
+      "refs_sha256": "aa2cec4225ad060a0b485c1dc74035b1f442120cbe306e2d809fb588d0952b42",
+      "non_verse_sha256": "f16e452a58101614737f20545d4d1eba13e930e7ecbc3342052388d395da63f5"
+    },
+    "Ruth": {
+      "chapters": 4,
+      "verses": 84,
+      "tokens": 2543,
+      "body_sha256": "27aa59049684fd8654e9be7e8b7c470489dd2e5f4c060895e719be605b52703c",
+      "refs_sha256": "2ed05ecb4c9f0885955aadbca9765547b2e88c14cd91efbff2cc683fb3eb6650",
+      "non_verse_sha256": "25bc439ae8e5a810b8e90797a40b813cddddb7a5a3b5b61a628d0d4e4603b5d1"
+    },
+    "1 Samuel": {
+      "chapters": 31,
+      "verses": 806,
+      "tokens": 25253,
+      "body_sha256": "1a67147b7754b4da84d1f27e8ccd9f2be5be6f6b08f549370a62e602b2bc6625",
+      "refs_sha256": "fe6578db94f1cdde4921e6f9981ab101133701d32b4cd6b72fc26bf5b526a6a4",
+      "non_verse_sha256": "8b12822ed7cd006e1d6c72125910ce122425a1ae8e04d540c9ac86fc71676a3f"
+    },
+    "2 Samuel": {
+      "chapters": 24,
+      "verses": 694,
+      "tokens": 20697,
+      "body_sha256": "b65d01f256055baab3f2f3cb07c40cd77f72efc72159db95cea4ef573dcfc9ef",
+      "refs_sha256": "d2140eb54cd7858d300b474377fbb5c6cb5bb52b85fa41ab0b15ebcc7ca4d985",
+      "non_verse_sha256": "9fd37de680fd8e7825a7616c380de7bbb7f5d7f55f02906c99c0723eac0f6bf6"
+    },
+    "1 Kings": {
+      "chapters": 22,
+      "verses": 816,
+      "tokens": 24334,
+      "body_sha256": "2a3f3c24ca1474e0b9a9b035cb886145b870b0d2d40a0885fce1bc14ae884602",
+      "refs_sha256": "03c0d817abec85e533579f7e921b5148198fcdcb660222927c5149ac731c40dd",
+      "non_verse_sha256": "33c10fbcd6a55e5d074590bb5f9af70e06bdf45f1d24314f3f3c5214c025780c"
+    },
+    "2 Kings": {
+      "chapters": 25,
+      "verses": 717,
+      "tokens": 23284,
+      "body_sha256": "81c34d6f6de962b8eed86ac19960cbff21aa329fc391bdc021bb0b686f5b32a9",
+      "refs_sha256": "78435677aa57ad842ca65e0ee24ef938c8958b1049ea44abc10fa4f1ebe29c05",
+      "non_verse_sha256": "ebc3141e80835d7237ff97489426c9a61633201773fd3c9c3d296074f7331b1a"
+    },
+    "1 Chronicles": {
+      "chapters": 29,
+      "verses": 940,
+      "tokens": 19982,
+      "body_sha256": "8ef16ffd5dd07fdb496256a0c5772d1767588796d9b31da610ebe71f98d65eab",
+      "refs_sha256": "c4cede8f6f280f5f1831606903c077f5f61fb71830532cfbc2bee258e758995a",
+      "non_verse_sha256": "e8b38164d58a73111c0d1e5ef8822b14e9d93d70e4ae2d42f680f886b3c4732f"
+    },
+    "2 Chronicles": {
+      "chapters": 36,
+      "verses": 822,
+      "tokens": 25890,
+      "body_sha256": "8730874375170df663e6f1fc83233383be01f277f0a65e15b88d939e23d16c64",
+      "refs_sha256": "1faadd9c5098602d478cbbfbb7b70d0b2e7beaa136e473d234c03d994a69a840",
+      "non_verse_sha256": "a82f9890452ce25577f50ca4fb5a0f67e948c66f1cf78df045547def903cc5aa"
+    },
+    "Ezra": {
+      "chapters": 10,
+      "verses": 280,
+      "tokens": 7340,
+      "body_sha256": "4c584534f70b2e790cf04d5cd3d9db754173a5396b1e9a309018add2b21f2fa6",
+      "refs_sha256": "9ffed4b93cb404affa5ce17b0a54e01556e99ff044061534b25d342d0cb3f107",
+      "non_verse_sha256": "0fae7193f42a2b778461e3e01d46f495070cdc31385e2d6c560e9675774cef4d"
+    },
+    "Nehemiah": {
+      "chapters": 13,
+      "verses": 404,
+      "tokens": 10477,
+      "body_sha256": "5508368e34939962473bbc03a8c3b5318856559380d1363ae4aaa9d648bb6681",
+      "refs_sha256": "749693e0f6d336e556188f978d93361df69dd63a3aceff72a5f8acea70377e25",
+      "non_verse_sha256": "07d3bc533d824e6e7afe844f190a413df91e1eda3f48c954711d4505776c3c6a"
+    },
+    "Tobit": {
+      "chapters": 14,
+      "verses": 298,
+      "tokens": 7022,
+      "body_sha256": "e647ff0ab6811fd65c9af45af62c996f06a162cc70a99d671c4002ec5be10437",
+      "refs_sha256": "38aa3b77a9303d3da68bca618e0a5fd93d84886567711e16d5125f052bd4e710",
+      "non_verse_sha256": "d4046320d6ab901a77f2cb166e5f98ff5cb3c2875958a92cd787dbc35fa8967b"
+    },
+    "Judith": {
+      "chapters": 16,
+      "verses": 345,
+      "tokens": 9421,
+      "body_sha256": "97ee4392f193e0bba620f202af36c11e25707f62d075302588bbb4c214dc778a",
+      "refs_sha256": "9191703d9477883f70a2c84136f553901bf92ef922df12cd87ae50c6f23a9710",
+      "non_verse_sha256": "13b716385bf506b271686a2b6ee8f691b871e530496eefa7c0e20ae73d255b11"
+    },
+    "Esther": {
+      "chapters": 16,
+      "verses": 275,
+      "tokens": 8702,
+      "body_sha256": "8e262b3ff21a1fb6412e0d2d2e924d209b0154fdfb818ad6a42f6f3055b4804a",
+      "refs_sha256": "f2ead088f52f0f6750b4f1bd8e942bbc924d02364eb82a3f67e0ea8b6ab125e7",
+      "non_verse_sha256": "da9e7edc2b84d62b8e7665b24ac197f8985dbb993c21d219175ad9e2a7a3eccd"
+    },
+    "1 Maccabees": {
+      "chapters": 16,
+      "verses": 925,
+      "tokens": 23238,
+      "body_sha256": "5b01fd935621a4a63f87465299db56f2eabc8d51b5c864c008c778a7d9325fb1",
+      "refs_sha256": "1ea27cb2d4740d6dcab3edd6e3d27b7d9cbe2d8759f00517820a85ad7352b431",
+      "non_verse_sha256": "ba6a173c9c9c712cb5fb4dfca1d5cca9e829dbd74fa1f50f1fdfb5b3428ed8b9"
+    },
+    "2 Maccabees": {
+      "chapters": 15,
+      "verses": 556,
+      "tokens": 16176,
+      "body_sha256": "70902ccd88f3b7fbb4d359e75bb271de37f6058135161fed1b83e08fc729c574",
+      "refs_sha256": "aa353ca35ce41d7e4a513314d224fde79fe1818291c244ab8d121a63cfbfa1ed",
+      "non_verse_sha256": "62fe6bb6a58a62434536b5bff92113a2bbbf0c4bdce6058b38456f0b66250ee5"
+    },
+    "Job": {
+      "chapters": 42,
+      "verses": 1070,
+      "tokens": 18623,
+      "body_sha256": "60efb9f49f8e11f8f2348d06ca54f97d36b91fe9b6442d092d6853ec3f6ced7a",
+      "refs_sha256": "e8b34a3320e01300a585a429e9375e77fd256e82688e5ed00f0084a1870959cb",
+      "non_verse_sha256": "1068b46540b9da5431cb98460e62f1d373ef2f5ac5e0a9f4c69d343eac398152"
+    },
+    "Psalms": {
+      "chapters": 150,
+      "verses": 2507,
+      "tokens": 44486,
+      "body_sha256": "f8f7e4e558b0af04a3ced65f47524b761c8d00ba734a79db676db6987bad43bf",
+      "refs_sha256": "7a5a61db15355cfc01ccfe818c69c723b61499dad0c996730e1326f9ac7f7b0f",
+      "non_verse_sha256": "4fe7b24e3fcde7b31d1f863655013a1bfcefa8a2ddfffffc5facdd3205ce2f47"
+    },
+    "Proverbs": {
+      "chapters": 31,
+      "verses": 915,
+      "tokens": 15679,
+      "body_sha256": "230ea3db8cdc1ce917e7152c5eaedf81ac721a73bb2520a6ce1e545b9749b87d",
+      "refs_sha256": "2264459fa4abdcae8b7fe6bebc7f011a9579945d50e5b38c76b2a0862d6471cc",
+      "non_verse_sha256": "a337d85c78c05c4cdb08b1613320d3fcdcabe1bab6bc6fb710ec0fa8a547f83f"
+    },
+    "Ecclesiastes": {
+      "chapters": 12,
+      "verses": 222,
+      "tokens": 5548,
+      "body_sha256": "98cb8d81572c0c314c0bfb31c1a8a9af90e42e79187321247a96d1d89718a162",
+      "refs_sha256": "a9bc888aa7bc1764425caad47eac9ae53c948a806c255d09b8aabac509de771d",
+      "non_verse_sha256": "10c840265751ddb59a5550e4ee52f767aa635a3b53b3fcfddca3c2191b38cee8"
+    },
+    "Song of Solomon": {
+      "chapters": 8,
+      "verses": 116,
+      "tokens": 2623,
+      "body_sha256": "ec748333291061bd79139bfd78dae8e9b1c16c1afb8993d89d38cae5ed149b04",
+      "refs_sha256": "7822cde757ab47dd7758a8647a0daa522d293fc07146c6d944fa02d1a2e6541c",
+      "non_verse_sha256": "dc108ab5d388954ffc5506a30d9536d1c9ae7ae3176221ab59af162d7f403a3a"
+    },
+    "Wisdom": {
+      "chapters": 19,
+      "verses": 439,
+      "tokens": 10604,
+      "body_sha256": "64aaa493c1d271fcecb3e15175c469027a11a5114ede894eff4162393a87f79f",
+      "refs_sha256": "4f152b27261dc48e240503c1b9270d5fa5b06157ced176488a67ff103cf8264c",
+      "non_verse_sha256": "6aeb70677dd3b2419d6ebe0c95268b81df401742b916d8931654bc1e72156ee1"
+    },
+    "Sirach": {
+      "chapters": 51,
+      "verses": 1591,
+      "tokens": 30877,
+      "body_sha256": "edb3270f3a1cf89edc5a40fe9bece8b927f90af40e4ea543f802c9e3c8182455",
+      "refs_sha256": "50ef1737f4039f931513d04e4487372c835608a3f304f7481565a02c84bf15ee",
+      "non_verse_sha256": "1a2ffe82396259967e6e1c35817c5bc487915edd50264a620d4609234fe66dbc"
+    },
+    "Isaiah": {
+      "chapters": 66,
+      "verses": 1292,
+      "tokens": 37529,
+      "body_sha256": "6ee452cf275110ece2bc4ba4c369aaaa9c0d24b1b8e17754c26874b053b4ea0b",
+      "refs_sha256": "815333d0ed880f5562355e96c3e2ed74cfd765ccb5f16dc69d6d32579656956e",
+      "non_verse_sha256": "ae0f7f2d11552aa1bcf8289637969798382af06b3a61725ac582a3994e1c7984"
+    },
+    "Jeremiah": {
+      "chapters": 52,
+      "verses": 1363,
+      "tokens": 43143,
+      "body_sha256": "ab91362f1e64cf2700276708aa04f6a4ac0ff1f8b1c289c876c7ce099d08a39a",
+      "refs_sha256": "0f9f71b0e71567dde52dfff5b52b92e73f730b2e3aabadb179262de0581d0f2c",
+      "non_verse_sha256": "dd35b97717422ffbccf0289e6f9b1a83e3bd48ecb8f4bfa5e03ba3b407a63bfb"
+    },
+    "Lamentations": {
+      "chapters": 5,
+      "verses": 152,
+      "tokens": 3641,
+      "body_sha256": "9f0a167a5dff033bdcc6c87a64b382c0aca2dcc6cdc9eeefbc630bf436730bfc",
+      "refs_sha256": "4a265fda1c2fc20c236031dcda4e5079334494991dc370285946c578e75b4927",
+      "non_verse_sha256": "509759845b996eb8f9bfa20467cb996839d27ad485ab72910c1c5d06a377d411"
+    },
+    "Baruch": {
+      "chapters": 6,
+      "verses": 212,
+      "tokens": 5220,
+      "body_sha256": "ed732f91ed159b4627fe74f5cc6502fae70ec67ece72fa81bed6fec1b3ef7aa9",
+      "refs_sha256": "3829cda8dc5e66ccc2c9242d2cd88bd51383035593992991a131d5b826bdc7fb",
+      "non_verse_sha256": "aa5604d776600e0f23b255bfdca66ef66acb98333a79352a31f08d5173e1c015"
+    },
+    "Ezekiel": {
+      "chapters": 48,
+      "verses": 1272,
+      "tokens": 39795,
+      "body_sha256": "d500720d1403deeb6ebfd418b666a1fa2a5ad5b6f21b3a34964d72da11bbe0f5",
+      "refs_sha256": "89c91ad20c49553693bd5e3d77f620895ce630e12e98797e307d4d97b04da58e",
+      "non_verse_sha256": "e702f449b494a403f7e67d759c315218d8ec9ca5b3e90eccd8de94a9e1920f35"
+    },
+    "Daniel": {
+      "chapters": 14,
+      "verses": 529,
+      "tokens": 15691,
+      "body_sha256": "7a82647c13bd8287d784c9ef67df611ead4410ef38ce7e43a3132cd83abcb8c0",
+      "refs_sha256": "3d4ea315f0dbd484b448a9580bc2f659deb621861abac59cc3898bbff78f6da0",
+      "non_verse_sha256": "1f4bebd832a3e8231a3a7ce50e9b93fc22021a243c3d245eeab76031aa1909d6"
+    },
+    "Hosea": {
+      "chapters": 14,
+      "verses": 198,
+      "tokens": 5326,
+      "body_sha256": "b5378ab1c69b37e2504dadc0203b752dfd3eb03803c9042da726aecb2172f26d",
+      "refs_sha256": "2daa6a864e2e0b20976905a69254b48391ef8516ce229d4e3e198c4632c350f8",
+      "non_verse_sha256": "0476a08a0d91f0281bb832565fc663adb0e059beb3040947399a59cd50bf34c6"
+    },
+    "Joel": {
+      "chapters": 3,
+      "verses": 71,
+      "tokens": 2007,
+      "body_sha256": "503e596b1f2d6cbf3b6b2f934cc8e54b09961bcdcf4edc8142355596b9213880",
+      "refs_sha256": "5abc12b8e1f2dd08771d45a668d265fc6f2259812590d4d68304b359001adc75",
+      "non_verse_sha256": "775fa6e2d0513daf2e4824d780c888b70f6a2f31795194b9a257332dc2de3bdd"
+    },
+    "Amos": {
+      "chapters": 9,
+      "verses": 146,
+      "tokens": 4227,
+      "body_sha256": "46cceeac0d2181bb14f0003f7e4954770ec52ceacc707a3a5ca5319fdf016849",
+      "refs_sha256": "9978af3d47a7921f07489730c9bbf0acb04c53f5bdd525448b4e35829f6ea103",
+      "non_verse_sha256": "7f12bdd631802c35896dab01863f5acb3a4fe03ec383302930d891740b5a8886"
+    },
+    "Obadiah": {
+      "chapters": 1,
+      "verses": 21,
+      "tokens": 670,
+      "body_sha256": "038c1ccde562365466581802ea050a9c018703743e38a39bdf3002710cf443a1",
+      "refs_sha256": "9dc07fdbb8ad7282a29269d45407fcc7710fbb4c3d01d832c6e29b75f7e7d4ec",
+      "non_verse_sha256": "fddca81d3c3d141195a8c943cf5ed0c4f0e763d7c5e0a5ed10c919c7fb41dfa5"
+    },
+    "Jonah": {
+      "chapters": 4,
+      "verses": 48,
+      "tokens": 1351,
+      "body_sha256": "7c6d6d41480592fcbf6e252d96e81cbd3f43ad3bc254ad4a90438ca090631f24",
+      "refs_sha256": "147a69dde58d40fcecebb0b943c7c189a0bc394a65135ea7934ddee37be27a0f",
+      "non_verse_sha256": "5687e255d5a751fe0896b8fcf810d99a881ec6953c83d4d178e551b2387d8cfd"
+    },
+    "Micah": {
+      "chapters": 7,
+      "verses": 104,
+      "tokens": 3194,
+      "body_sha256": "0ad7cb4bb62e45185121f6ec8302a29f50d30bc2e7cab94182c6fd89f18e73c7",
+      "refs_sha256": "2376eb38b84644ae34771ec497b35632c8334cc0d27a60865af62c635767ef88",
+      "non_verse_sha256": "28061e57848ad1726de0b9c40e1642c424ea014437b6f71e485dd1a8e04eb0d9"
+    },
+    "Nahum": {
+      "chapters": 3,
+      "verses": 47,
+      "tokens": 1314,
+      "body_sha256": "063dbd4fb988d8accbd361fbc5e6241b13d88da3b937771956b7ebdd3a85f0ce",
+      "refs_sha256": "fef052dee1241ff5016e1c6caf9f46bac604dc2bab77fec556fa7e0143b75971",
+      "non_verse_sha256": "ce58fb978b6e095abac629e4c3733ea8da0a801b95fd27ef679800a0431224e8"
+    },
+    "Habakkuk": {
+      "chapters": 3,
+      "verses": 56,
+      "tokens": 1532,
+      "body_sha256": "81a677d47e4399f180f4a23d1f8ea241d2727b6a0cac57a7d06106702110aebd",
+      "refs_sha256": "6c3d2e54760fbe4c525f4134cab3ef7ca0605ecb8bb56ab68a10a6cc3c43c319",
+      "non_verse_sha256": "f7598d856096cf4ed97810596b1747396a5ee196a48a5b93d056e936b726f936"
+    },
+    "Zephaniah": {
+      "chapters": 3,
+      "verses": 53,
+      "tokens": 1684,
+      "body_sha256": "b548c40843f74282cf003b4653f4b056544ea66a1da13baa98642c67dd3079c7",
+      "refs_sha256": "5e00314a8476f5c0b69d21e8d96f3e18112cd674f980a83c7d2e005f24d0488c",
+      "non_verse_sha256": "fbcdb5286aeb9f3f8472a8f5db1de6b4bf38f5336ffee6bbbae23c7df296f0a7"
+    },
+    "Haggai": {
+      "chapters": 2,
+      "verses": 38,
+      "tokens": 1161,
+      "body_sha256": "432280592435d35d03dc21b104a0f4d22b6f7e01fd29001f3e81aa5a7d549258",
+      "refs_sha256": "778de338937848f4d89b20ed837f0f400d9c0d6aef2b1d8c2bb2558ce2c2781c",
+      "non_verse_sha256": "f7cae0ddd9a75733b95f24dc25f03cf4c09fdb46eb947727f91e26ae83fd6f2e"
+    },
+    "Zechariah": {
+      "chapters": 14,
+      "verses": 211,
+      "tokens": 6485,
+      "body_sha256": "01b80ce580a485844c070fcc6aa59486eda8662c91bee62e996e6420735fb0e1",
+      "refs_sha256": "1bf5bc15425c134f15170eca9ea598e504cabf4f86ed718513d2644d2456cc77",
+      "non_verse_sha256": "7fc0291fb24d638becf839fe4aa9150e840e74ddc22d8c8fe3d54055a5dc3325"
+    },
+    "Malachi": {
+      "chapters": 4,
+      "verses": 55,
+      "tokens": 1767,
+      "body_sha256": "0f719a626405448a89b2adcdf0a2cca9a31224dd74f7742edd39ef7afdbde03d",
+      "refs_sha256": "64f9af45f83d7bd2102873208bb2e8c3c18a35d9d2eeaa340e55cd363912c4f9",
+      "non_verse_sha256": "b126010ae66a8c42d4737428c1461a48d048d1bb553837a6de9ce5e35be26cc9"
+    },
+    "Matthew": {
+      "chapters": 28,
+      "verses": 1070,
+      "tokens": 23308,
+      "body_sha256": "18be8235d0713bf46e4c948f7859b5ed25bcf4e1ebefe3b1787f7afcf4afa232",
+      "refs_sha256": "ce4507bd6228180a010ac97132216df1510d8796f602ba93778243acf47614c5",
+      "non_verse_sha256": "2ecc9e9dd222595883185135d4de9b1ed698bd6d7d6cb3f934f805920caf52dc"
+    },
+    "Mark": {
+      "chapters": 16,
+      "verses": 677,
+      "tokens": 14903,
+      "body_sha256": "d26180ed7851c2d9b01de78408e5047a64ce1379748a3985ec4b5dff99354c8f",
+      "refs_sha256": "948fce1c48af77fc8987b8625e847ae1f48a146f6dc79e12e5ba030205d5d96d",
+      "non_verse_sha256": "f3cc59f3228936e034b8ef129fa08a7511f92987f5162160da4a93dda94d63e7"
+    },
+    "Luke": {
+      "chapters": 24,
+      "verses": 1151,
+      "tokens": 25512,
+      "body_sha256": "3fc93c95b78b9fa23de45ca567652909e03d8f1295fe35fdb263727828b6ab94",
+      "refs_sha256": "9b09ee885b42aa9a73abf9190e93a30ea35ba261d9611320e979cfaa64ec6263",
+      "non_verse_sha256": "60cc8a510c1d07df5aa6c1f7153e69f867422e6856116ea73c8c0d824594f793"
+    },
+    "John": {
+      "chapters": 21,
+      "verses": 879,
+      "tokens": 19155,
+      "body_sha256": "221ab7c90398f9c23c5d48c5c7bc7113c5796ee1567a98a392c307d06d27f78b",
+      "refs_sha256": "25cff157d3de33b57a8271888b786077bd9983b0ddeb748573ac346404cc7646",
+      "non_verse_sha256": "2707f51c29982154691e10f2d5a55eca629b295f841aeae8656db264e530f59d"
+    },
+    "Acts": {
+      "chapters": 28,
+      "verses": 1004,
+      "tokens": 24005,
+      "body_sha256": "d05e5387cebe4f071c92d0af9073c86eaf1fa2371dae206ded38123f46b98047",
+      "refs_sha256": "ffc1aa0524fbd17e4c5a4166996c80f2dedccea093384dea0700b2a9f1794603",
+      "non_verse_sha256": "ee37a9547763b5d0830afa16df285e6f38215ca15000140240b37d666d691b82"
+    },
+    "Romans": {
+      "chapters": 16,
+      "verses": 433,
+      "tokens": 9441,
+      "body_sha256": "b8b4a5823e4ff5ed49adede4920aaba506f31e043b4e0de887764a2178f54d44",
+      "refs_sha256": "29c1b4ce66c2992736c54178d63aab0dc623e6b852f7037acf6ff05e92f9b373",
+      "non_verse_sha256": "225092b25ee84c42e5384e74b0f3b94ad4a0aec51247d2a88c729b0317b983ea"
+    },
+    "1 Corinthians": {
+      "chapters": 16,
+      "verses": 436,
+      "tokens": 9358,
+      "body_sha256": "6b1ef6c1723930e7e57673e66fe3654557b9cd9df92867c652c216ad41a6a1d9",
+      "refs_sha256": "3cbbd19375e57cc280d528da82f7096b8a8449cec86eec44527f33caa0e52f5d",
+      "non_verse_sha256": "15797ae364d167f71c39955bbfd8e49f1a9c9f02f9cd2387d8e6750e7c6ae613"
+    },
+    "2 Corinthians": {
+      "chapters": 13,
+      "verses": 255,
+      "tokens": 5975,
+      "body_sha256": "e1ed45f63a7c05673e669463dd3e6c508936e99156299b242dcef4774d70558b",
+      "refs_sha256": "03b8d4bde34fb8d90b67ad59d6e11545d466845fe83c34960a13b664af228769",
+      "non_verse_sha256": "b4b4ba823cbe0647ae9305d898c13bc4cd5e4babaea583334b4084f26dcb4dc2"
+    },
+    "Galatians": {
+      "chapters": 6,
+      "verses": 149,
+      "tokens": 3074,
+      "body_sha256": "84535154322771a1ed313c10a87564b97684c5f8fad91d79cfffa0329f21e665",
+      "refs_sha256": "7ae67d3d6c6b2246905b0893cb17f073aab4579d8cf9c4fdd029736fb8bd6bae",
+      "non_verse_sha256": "7f8c5a0438d994ca118da1c99ef55a4f63bd193a26a98e9f5237d9867fa717df"
+    },
+    "Ephesians": {
+      "chapters": 6,
+      "verses": 155,
+      "tokens": 3046,
+      "body_sha256": "b8c81eefdb10513ece9dc945cbfcfe7beebe3e79f54798570b09606bc38240d0",
+      "refs_sha256": "b605945c9670bd3c1e10cb650adf031547bdd21124a94500669f2fe8ae1d8d9b",
+      "non_verse_sha256": "146c6ec7493b74f4ee70cbe8d4fc45af15e843498db9ea884925022ce04fc02f"
+    },
+    "Philippians": {
+      "chapters": 4,
+      "verses": 104,
+      "tokens": 2195,
+      "body_sha256": "aab7635bdebaedc0385984cf4ec52f49bf575cfd3286e1d3430aa40ae8ade39e",
+      "refs_sha256": "4cf9fc4feeb0619eaaec8da1d483b6fbd9ce9e47f5063242be8d23d20606dad0",
+      "non_verse_sha256": "299c2692cbd3218c9c9a18ac8a378f75c785b498184a5b00933692a5af3441b0"
+    },
+    "Colossians": {
+      "chapters": 4,
+      "verses": 95,
+      "tokens": 1993,
+      "body_sha256": "90d092498660819cdc5534ac1aeaa2b43f817b9246a3a825c332ac006b88f4d5",
+      "refs_sha256": "8ffce80055d48958abf7cae510bd0cd3e487fa755c6ef7f011859f4459d50e61",
+      "non_verse_sha256": "2bdee83c291f59f2d0e024f8b2f59ff61173778a0d5de04e6b5d271193e59539"
+    },
+    "1 Thessalonians": {
+      "chapters": 5,
+      "verses": 87,
+      "tokens": 1811,
+      "body_sha256": "8b65a70f84b13d5e468e7c228bbc1fc0527dc395c4096a0bf20c71da85c43415",
+      "refs_sha256": "54fa263a114631c3f85be0b6f80a808e8a92878d87979ec0bc6383823ee8704f",
+      "non_verse_sha256": "10bde016b12604032dd735d1da10a99624dbd962791849d1ba0df303689336ff"
+    },
+    "2 Thessalonians": {
+      "chapters": 3,
+      "verses": 46,
+      "tokens": 1025,
+      "body_sha256": "1e77a5b76d251aea241f97793e52c4315ed527e83c6b5477111735f99034454f",
+      "refs_sha256": "a90fe55b156243d0611197ff1e4a02f333f2eaa5aab8587405cb72b5105dd1b6",
+      "non_verse_sha256": "da453247bd7e96a375e76134a54cc97c1cd83386bbeef9f9e8ce8c20f960cbe2"
+    },
+    "1 Timothy": {
+      "chapters": 6,
+      "verses": 112,
+      "tokens": 2266,
+      "body_sha256": "d7642ae3cd7193ac5894e18b6fb11e7254216cfb7f497f4615372a280d461946",
+      "refs_sha256": "d2b6be64fa218edd7db4335a41f0528d5dbb9156e7cf8bc0b6b12913503dba5e",
+      "non_verse_sha256": "9f8660d8ab44fb301a0420eec567875a06af162415fd01ed575b36ea373a1f7f"
+    },
+    "2 Timothy": {
+      "chapters": 4,
+      "verses": 83,
+      "tokens": 1629,
+      "body_sha256": "ba30cd6a279d348af2443038a076cba8f41f6eb5bad6e586e28ef0929fac00e0",
+      "refs_sha256": "8a443ba57d31d799c81c5053a7bb0fa65c64e298c8fd47afaa115fd0d7d8b1ca",
+      "non_verse_sha256": "5c9c439cc8ede709bc66516a7e48891fb3ea1f204480aae0dccf728385dc3c9b"
+    },
+    "Titus": {
+      "chapters": 3,
+      "verses": 46,
+      "tokens": 911,
+      "body_sha256": "520ba3ad2213c48f62a34e8b57a5df007a8a70d61ccd291b02cbb7c1119af142",
+      "refs_sha256": "ae217bdc67c7197eb203453267e84c585d706105738eb326732e88287d7b866c",
+      "non_verse_sha256": "eb3a80147724d8c3491bc8b8fc67a67b6e4aea37f0cc66829ba71668c4245cf6"
+    },
+    "Philemon": {
+      "chapters": 1,
+      "verses": 25,
+      "tokens": 456,
+      "body_sha256": "a736bf6de96f5b990e124028f2edb5cbae410e2f672529ff8f9cf5937b07d544",
+      "refs_sha256": "e34873801fb895b8bec6221962d56c3a516b11e819bfa73d8b634e084523c05e",
+      "non_verse_sha256": "528f5438528bf78640647a821e6020104021c973af9576b293368dabc36d566b"
+    },
+    "Hebrews": {
+      "chapters": 13,
+      "verses": 303,
+      "tokens": 6784,
+      "body_sha256": "7e1df537ea8560aeb18d4b2f003c18a5e0d62a99c8d3239780dcc8e825bbacf5",
+      "refs_sha256": "4acb46605086d093b06cdfcbccaca76642ec170fa9c189218b0a8b7527b705be",
+      "non_verse_sha256": "707ef6929b745334ecb02014341f861b25dd081900d900fdb82e13ff3a8b20db"
+    },
+    "James": {
+      "chapters": 5,
+      "verses": 108,
+      "tokens": 2316,
+      "body_sha256": "3866b152184d64795b86e7e99fe4b02dc5be2eb59f010fae437535a8e1336907",
+      "refs_sha256": "9feb81e45472f97accf47e529e3a98f19e9dc88f707d5a574508e022c4a605c4",
+      "non_verse_sha256": "91f417135997aea54ed3a4a0ca4ab319d87edbb88722561aa5e6b86416573522"
+    },
+    "1 Peter": {
+      "chapters": 5,
+      "verses": 105,
+      "tokens": 2413,
+      "body_sha256": "a5ba88e00c5e47e2615e44edc9953bed4b673e936f3e8812d6bb525baee1aa6e",
+      "refs_sha256": "846474391114f42d93c507408f6c108422eaef8217040bbe4d295e1e4d5e3972",
+      "non_verse_sha256": "c494e15653382572e24b61ad6a695bac907c96347d69d4031563d3b4fcc05647"
+    },
+    "2 Peter": {
+      "chapters": 3,
+      "verses": 61,
+      "tokens": 1529,
+      "body_sha256": "348933af0af48f60fa7c1907d8fd59830054efc2155448193f47e0b8ce6e7088",
+      "refs_sha256": "ed1d9f7a38a796d2860ac68a8f872a2a15cd1e947e4d1f65929d5e8ab271f5e6",
+      "non_verse_sha256": "5483dec537dd28588a38c4a3ba6b84c16b82c17fd7e3689039b9fcd6868103fd"
+    },
+    "1 John": {
+      "chapters": 5,
+      "verses": 105,
+      "tokens": 2498,
+      "body_sha256": "90702e1dda2038097af35973b21dc3ae09d1a4a6e784fef418df159922aa4b53",
+      "refs_sha256": "2353b5ff1290eec18ff1263daa28be1f4b22ade9bd86c702f2aa1a7de877fba2",
+      "non_verse_sha256": "2ba0dc96849f657dd37b1c22394b39309a9cd97fc82682103d21f1b0f89fb769"
+    },
+    "2 John": {
+      "chapters": 1,
+      "verses": 13,
+      "tokens": 305,
+      "body_sha256": "1b54269b4e3b512668719caa1a18de5b3058ce3e54a0f634a080380a56e4bd8e",
+      "refs_sha256": "81fe174d1d00c7595569ccbe7e8e13039f956b656dc0b1823d39409184aa6dab",
+      "non_verse_sha256": "b3b0d2258ef156e48a0f4dd38aabed350c234e588e062547b050476a444da602"
+    },
+    "3 John": {
+      "chapters": 1,
+      "verses": 13,
+      "tokens": 266,
+      "body_sha256": "83123d2524fef00e3e4924a645d5e6332ad212e096cf2c2eee8ccb086e80e4e8",
+      "refs_sha256": "dc75ad7f28316f4c9cc222487ed8a3ee17a72127fd1e4d4c2871d9cdd9ac8eb2",
+      "non_verse_sha256": "0f81ebae13a1b560500045ad107a7c890c606c5c034b68e1f8468ba3ce621207"
+    },
+    "Jude": {
+      "chapters": 1,
+      "verses": 25,
+      "tokens": 618,
+      "body_sha256": "2476f22125fbc4362ac01c46808cc646e1a0d13f7b223d22b264398adfc86ae6",
+      "refs_sha256": "e34873801fb895b8bec6221962d56c3a516b11e819bfa73d8b634e084523c05e",
+      "non_verse_sha256": "c993e4aaded77da67a45297ab2f37631697aca03722effe64d86b4f8ab8b10ba"
+    },
+    "Revelation": {
+      "chapters": 22,
+      "verses": 404,
+      "tokens": 11974,
+      "body_sha256": "4027eae12947412fb052cdba3fcccbf2ce2b8026d847ec754c5e14de3a2edcb8",
+      "refs_sha256": "14d09480755722494de9ac3ffbb54886d66ff80044654790469b12c5a5b6cded",
+      "non_verse_sha256": "79f2361a3aaed2d0960852c640c96099e632015ddd2d69dfc0267eb55215c071"
+    }
+  }
+}

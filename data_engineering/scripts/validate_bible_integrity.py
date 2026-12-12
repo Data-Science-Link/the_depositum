@@ -16,11 +16,11 @@ from bs4 import BeautifulSoup
 import requests
 
 from data_engineering.data_sources.bible_douay_rheims import extract_bible as html_parser
+from data_engineering.data_sources.bible_douay_rheims.reformat_verses import parse_verse_line
 from data_engineering.data_sources.canonical_books import CATHOLIC_BIBLE_CANON
 
 BOOK_FILE_RE = re.compile(r"^Bible_Book_(\d{2})_(.+)\.md$")
 CHAPTER_RE = re.compile(r"^## Chapter (\d+)\s*$")
-VERSE_RE = re.compile(r"^\*\*(\d+)\*\*\s+(.*)\s*$")
 
 HISTORY_JSONL = Path("data_engineering/logs/bible_integrity_history.jsonl")
 AUDIT_LOG = Path("data_engineering/logs/bible_extraction_audit.log")
@@ -102,21 +102,52 @@ def _book_filename(book_meta: Dict[str, object]) -> str:
     return f"Bible_Book_{pos:02d}_{safe}.md"
 
 
-def _parse_markdown_book(path: Path) -> Dict[int, List[Tuple[int, str]]]:
+def _parse_markdown_book(
+    path: Path,
+    expected_book: Optional[str] = None,
+) -> Tuple[Dict[int, List[Tuple[int, str]]], List[str]]:
+    """Parse chapter verses and report citation-prefix problems.
+
+    Verse text is the biblical wording only. ``**Book Chapter:Verse**`` is required.
+    A legacy ``**N**`` label is still read so the text check can run, and it is
+    reported as a prefix error.
+    """
     chapters: Dict[int, List[Tuple[int, str]]] = {}
-    current_chapter = None
+    prefix_errors: List[str] = []
+    current_chapter: Optional[int] = None
     for raw_line in path.read_text(encoding="utf-8").splitlines():
         cm = CHAPTER_RE.match(raw_line.strip())
         if cm:
             current_chapter = int(cm.group(1))
             chapters.setdefault(current_chapter, [])
             continue
-        vm = VERSE_RE.match(raw_line.rstrip())
-        if vm and current_chapter is not None:
-            verse_num = int(vm.group(1))
-            verse_text = vm.group(2)
-            chapters[current_chapter].append((verse_num, verse_text))
-    return chapters
+        if not raw_line.lstrip().startswith("**"):
+            continue
+        parsed = parse_verse_line(raw_line)
+        if parsed is None or current_chapter is None:
+            prefix_errors.append(
+                f"{path.name}: unreadable verse line: {raw_line.strip()[:120]}"
+            )
+            continue
+        if parsed.kind == "legacy":
+            if expected_book:
+                expected_prefix = f"**{expected_book} {current_chapter}:{parsed.verse}**"
+            else:
+                expected_prefix = f"**{current_chapter}:{parsed.verse}**"
+            prefix_errors.append(
+                f"{path.name} chapter {current_chapter} verse {parsed.verse}: "
+                f"legacy label; expected {expected_prefix}"
+            )
+        elif expected_book is not None and (
+            parsed.book != expected_book or parsed.chapter != current_chapter
+        ):
+            prefix_errors.append(
+                f"{path.name} chapter {current_chapter} verse {parsed.verse}: "
+                f"prefix **{parsed.book} {parsed.chapter}:{parsed.verse}** "
+                f"does not match **{expected_book} {current_chapter}:{parsed.verse}**"
+            )
+        chapters[current_chapter].append((parsed.verse, parsed.text))
+    return chapters, prefix_errors
 
 
 def _collect_output_verses(output_dir: Path) -> List[Dict[str, object]]:
@@ -127,7 +158,7 @@ def _collect_output_verses(output_dir: Path) -> List[Dict[str, object]]:
         md_path = output_dir / _book_filename(book_meta)
         if not md_path.is_file():
             continue
-        chapters = _parse_markdown_book(md_path)
+        chapters, _prefix_errors = _parse_markdown_book(md_path, book_name)
         for chapter_num, verses in chapters.items():
             for verse_num, verse_text in verses:
                 entries.append(
@@ -769,7 +800,8 @@ def validate_bible_integrity(config: Dict[str, object]) -> IntegrityResult:
         if not md_path.is_file():
             continue
 
-        md_chapters = _parse_markdown_book(md_path)
+        md_chapters, prefix_errors = _parse_markdown_book(md_path, str(book_meta["name"]))
+        errors.extend(prefix_errors)
         src_chapters = source_by_canon.get(canon_pos, {})
 
         if len(md_chapters) != len(src_chapters):
