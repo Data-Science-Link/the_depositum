@@ -24,6 +24,7 @@ Usage:
 import ebooklib
 from ebooklib import epub
 from bs4 import BeautifulSoup
+import io
 import re
 import logging
 from pathlib import Path
@@ -32,6 +33,14 @@ from collections import defaultdict
 import yaml
 import sys
 import argparse
+
+try:
+    from reformat_commentary import build_lexicon, reformat_commentary_markdown
+except ImportError:  # imported as part of the data_engineering package
+    from data_engineering.data_sources.bible_commentary_haydock.reformat_commentary import (
+        build_lexicon,
+        reformat_commentary_markdown,
+    )
 
 # Add parent directory to path to import shared canonical_books module
 canonical_books_path = Path(__file__).parent.parent
@@ -708,8 +717,11 @@ def process_epub_content(book: epub.EpubBook) -> Tuple[Dict[str, Dict[int, List[
     return dict(commentary_data), book_introductions
 
 
-def generate_markdown_file(book_name: str, chapters: Dict[int, List[Dict[str, str]]], introduction: Optional[str], output_dir: Path, max_chapters: Optional[int] = None) -> bool:
-    """Generates a Markdown file for a single book of commentary.
+def generate_markdown_file(book_name: str, chapters: Dict[int, List[Dict[str, str]]], introduction: Optional[str], output_dir: Path, max_chapters: Optional[int] = None) -> Optional[Tuple[Path, str]]:
+    """Render one book's legacy markdown.
+
+    The caller reformats that text with a lexicon built from every book, then
+    writes the file. A lexicon from a single book would mis-join rare words.
 
     Follows markdown best practices:
     - YAML frontmatter with metadata
@@ -727,17 +739,17 @@ def generate_markdown_file(book_name: str, chapters: Dict[int, List[Dict[str, st
         max_chapters: Maximum number of chapters to process (for testing), None for all chapters
 
     Returns:
-        True if successful, False otherwise
+        The output path and the legacy markdown, or None if the book cannot
+        be rendered.
     """
     if not book_name or not chapters:
         logger.warning(f"Invalid data for book: {book_name}")
-        return False
+        return None
 
     # Get canonical information using shared module
     canonical_info = get_canonical_info(book_name=book_name)
     if not canonical_info:
         logger.warning(f"Could not find canonical position for book: {book_name}")
-        # Fallback: use position 99 and original name
         canonical_position = 99
         canonical_name = book_name
         section = ""
@@ -765,7 +777,10 @@ def generate_markdown_file(book_name: str, chapters: Dict[int, List[Dict[str, st
     filepath = output_dir / filename
 
     try:
-        with open(filepath, 'w', encoding='utf-8') as f:
+        # Buffer the legacy markdown. main() reformats every book after the
+        # corpus lexicon is built, then writes the file.
+        f = io.StringIO()
+        if True:
             # YAML frontmatter following best practices (matching Bible extraction pattern)
             f.write("---\n")
             f.write(f"title: {canonical_name} Commentary\n")
@@ -834,15 +849,16 @@ def generate_markdown_file(book_name: str, chapters: Dict[int, List[Dict[str, st
                 # Horizontal rule between chapters (matching Bible format)
                 f.write("\n---\n\n")
 
+        legacy = f.getvalue()
         if max_chapters and chapters_processed < total_chapters_in_book:
-            logger.info(f"Generated: {filename} ({chapters_processed}/{total_chapters_in_book} chapters, test mode limited to {max_chapters})")
+            logger.info(f"Rendered: {filename} ({chapters_processed}/{total_chapters_in_book} chapters, test mode limited to {max_chapters})")
         else:
-            logger.info(f"Generated: {filename} ({chapters_processed} chapters, all complete)")
-        return True
+            logger.info(f"Rendered: {filename} ({chapters_processed} chapters, all complete)")
+        return filepath, legacy
 
     except Exception as e:
         logger.error(f"Error generating markdown for {book_name}: {e}", exc_info=True)
-        return False
+        return None
 
 
 def main(test_mode: bool = False, test_limit: int = 1, max_chapters: Optional[int] = 4) -> int:
@@ -914,8 +930,9 @@ def main(test_mode: bool = False, test_limit: int = 1, max_chapters: Optional[in
         book_order = book_order[:test_limit]
         logger.info(f"🧪 TEST MODE: Processing only first {test_limit} books in canonical order")
 
-    # Generate markdown files
-    success_count = 0
+    # Render every book first. The emphasis lexicon has to see the whole
+    # corpus; a single book would treat rare words as split fragments.
+    pending: List[Tuple[Path, str]] = []
     total_count = len(book_order)
 
     for book_name, canonical_position in book_order:
@@ -925,10 +942,24 @@ def main(test_mode: bool = False, test_limit: int = 1, max_chapters: Optional[in
             continue
 
         introduction = book_introductions.get(book_name)
-        if generate_markdown_file(book_name, chapters, introduction, OUTPUT_DIR, max_chapters if test_mode else None):
-            success_count += 1
-        else:
+        rendered = generate_markdown_file(
+            book_name,
+            chapters,
+            introduction,
+            OUTPUT_DIR,
+            max_chapters if test_mode else None,
+        )
+        if rendered is None:
             logger.warning(f"Failed to generate markdown for {book_name}")
+            continue
+        pending.append(rendered)
+
+    lexicon = build_lexicon(legacy for _path, legacy in pending)
+    success_count = 0
+    for filepath, legacy in pending:
+        reformed = reformat_commentary_markdown(legacy, lexicon)
+        filepath.write_text(reformed, encoding="utf-8")
+        success_count += 1
 
     logger.info(f"✅ Success! Generated {success_count}/{total_count} commentary files")
     logger.info(f"Files saved in: {OUTPUT_DIR}")
