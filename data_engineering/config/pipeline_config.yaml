@@ -40,7 +40,8 @@ output:
       tags: {tags}
       ---
 
-    verse_format: "**{verse_num}** {text}"
+    # One verse per line. The biblical text is unchanged; only the label carries the citation.
+    verse_format: "**{book} {chapter}:{verse}** {text}"
     chapter_separator: "\n---\n"
 
   # File naming

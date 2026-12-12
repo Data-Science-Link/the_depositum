@@ -40,7 +40,9 @@ python extract_commentary.py
 
 ## Output
 
-The script generates Markdown files organized by book/chapter directly in `data_final/bible_commentary_haydock/` (final output location). Files are named using the pattern `Bible_Book_{number}_{book_name}_Commentary.md` (e.g., `Bible_Book_01_Genesis_Commentary.md`, `Bible_Book_50_John_Commentary.md`, `Bible_Book_73_Revelation_Commentary.md`).
+The script generates Markdown files organized by book and chapter directly in `data_final/bible_commentary_haydock/` (final output location). Files are named using the pattern `Bible_Book_{number}_{book_name}_Commentary.md` (e.g., `Bible_Book_01_Genesis_Commentary.md`, `Bible_Book_50_John_Commentary.md`, `Bible_Book_73_Revelation_Commentary.md`).
+
+Each commentary note is a heading `### Book Chapter:Verse` followed by the note. Verse ranges keep an en dash (`### Revelation 1:1–3`). Notes are separated by a blank line. `reformat_commentary.py` applies that layout to markdown that is already extracted, and the extractor runs the same transform before it writes. The note wording is unchanged apart from that heading layout and the joining of emphasis the EPUB split in the middle of a word (`*Jesus C* *hrist*` becomes `*Jesus Christ*`). Adjacent italic words keep the space between them.
 
 ## Customization
 

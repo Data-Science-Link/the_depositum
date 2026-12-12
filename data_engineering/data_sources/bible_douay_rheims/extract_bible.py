@@ -17,6 +17,13 @@ canonical_books_path = Path(__file__).parent.parent
 sys.path.insert(0, str(canonical_books_path))
 from canonical_books import CATHOLIC_BIBLE_CANON  # noqa: E402
 
+try:
+    from data_engineering.data_sources.bible_douay_rheims.reformat_verses import (
+        format_verse_line,
+    )
+except ImportError:  # script execution puts this directory on sys.path[0]
+    from reformat_verses import format_verse_line
+
 LOG_DIR = Path(__file__).parent.parent.parent.parent / "data_engineering" / "logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 LOG_FILE = LOG_DIR / "bible_extraction.log"
@@ -530,7 +537,12 @@ def write_book_markdown(
             for chapter_num, verses in chapters_to_write:
                 f.write(f"## Chapter {chapter_num}\n\n")
                 for verse_num, verse_text in verses:
-                    f.write(f"**{verse_num}** {verse_text}  \n")
+                    # One verse per line with an explicit citation prefix (issue #50).
+                    # verse_text is the parsed biblical wording and is not rewritten.
+                    f.write(
+                        format_verse_line(book_name, chapter_num, int(verse_num), verse_text)
+                        + "\n"
+                    )
                 f.write("\n---\n\n")
         return True
     except OSError as e:

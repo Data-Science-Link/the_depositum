@@ -186,7 +186,7 @@ python data_engineering/scripts/run_pipeline.py --validate
 **Douay-Rheims Bible**:
 - 73 files (`Bible_Book_01_Genesis.md` … `Bible_Book_73_Revelation.md`) from Project Gutenberg #8300
 - Each file contains frontmatter, book title, chapters, and verses
-- Format: `**verse_number** verse_text`
+- Format: one verse per line, `**Book Chapter:Verse** verse_text` (for example `**John 20:21** ...`)
 
 **Haydock Commentary**:
 - Files organized by book/chapter
