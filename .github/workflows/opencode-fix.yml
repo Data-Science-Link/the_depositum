@@ -16,8 +16,8 @@ jobs:
       startsWith(github.event.comment.body, '/oc fix') &&
       github.event.comment.user.login == 'Data-Science-Link' &&
       github.event.comment.author_association == 'OWNER'
-    uses: Data-Science-Link/software_factory_template/.github/workflows/reusable-opencode-fix.yml@v0.1.2
+    uses: Data-Science-Link/software_factory_template/.github/workflows/reusable-opencode-fix.yml@v0.1.3
     secrets: inherit
     with:
-      factory_ref: v0.1.2
+      factory_ref: v0.1.3
       owner_login: Data-Science-Link
