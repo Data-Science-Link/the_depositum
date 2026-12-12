@@ -12,7 +12,9 @@ Single offline source: **HTML source** of [The Bible, Douay-Rheims, Complete](ht
 4. Strips bracketed notes and editorial asterisk emphasis for audio-friendly text.
 5. Writes Markdown under `data_final/bible_douay_rheims/` (see `pipeline_config.yaml`).
 
-Output shape matches the previous pipeline: YAML frontmatter, `# Title`, `## Table of Contents`, `## Chapter n`, `**verse** text  \n`, `---` between chapters.
+Output shape: YAML frontmatter, `# Title`, `## Table of Contents`, `## Chapter n`, then one verse per line as `**Book Chapter:Verse** verse text`, and `---` between chapters. Example: `**John 20:21** He said therefore to them again: Peace be to you. As the Father hath sent me, I also send you.`
+
+The verse wording is the parsed biblical text. The `Book Chapter:Verse` label is formatting for retrieval; it is not part of the verse. `reformat_verses.py` applies that label to existing book files without rewriting the wording. Re-running it is a no-op once the files are converted.
 
 ## Prerequisites
 
@@ -24,6 +26,7 @@ From the **repository root**:
 
 ```bash
 python data_engineering/data_sources/bible_douay_rheims/extract_bible.py
+python data_engineering/data_sources/bible_douay_rheims/reformat_verses.py --check
 ```
 
 Test mode (first four books, three chapters each):
