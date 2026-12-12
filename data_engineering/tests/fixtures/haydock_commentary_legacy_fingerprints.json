@@ -4,10 +4,10 @@
   "chapters": 1334,
   "entries": 20775,
   "continuations": 3,
-  "split_word_joins": 2794,
-  "kept_space_merges": 527,
-  "word_count": 1555191,
-  "normalized_chars": 8032944,
+  "split_word_joins": 2791,
+  "kept_space_merges": 530,
+  "word_count": 1555194,
+  "normalized_chars": 8032947,
   "files": [
     {
       "file": "Bible_Book_01_Genesis_Commentary.md",
@@ -85933,10 +85933,10 @@
       "chapters": 28,
       "entries": 672,
       "continuations": 1,
-      "split_word_joins": 141,
-      "word_count": 104229,
-      "normalized_chars": 563207,
-      "word_sha256": "875549219f30abc5028b97be4afe8f9ca74ad8b8fe6dd500efee572c9ab99615",
+      "split_word_joins": 140,
+      "word_count": 104230,
+      "normalized_chars": 563208,
+      "word_sha256": "d7156867f4bcb172483719883e823d146ba37ebe964eb6901d0192701a295781",
       "entry_sha256": [
         {
           "chapter": 1,
@@ -88146,7 +88146,7 @@
         {
           "chapter": 21,
           "citation": "2",
-          "sha256": "ceb44e498df77f30377ee19c2c3bc7e5f98c286273377246327de404625643d9"
+          "sha256": "c538f65e39c6b95109cb2cb41671a9fc11527aa538bbad427f86dcff11f77946"
         },
         {
           "chapter": 21,
@@ -98614,10 +98614,10 @@
       "chapters": 13,
       "entries": 144,
       "continuations": 0,
-      "split_word_joins": 24,
-      "word_count": 15983,
-      "normalized_chars": 81519,
-      "word_sha256": "1334d3ded1da707d6a5c28730900a20e35c31b39070fc76a8624e8ce224decdc",
+      "split_word_joins": 23,
+      "word_count": 15984,
+      "normalized_chars": 81520,
+      "word_sha256": "37fc70a834e9b469bf0f025ec7d235603646c426c21db96c93bffabb3930c749",
       "entry_sha256": [
         {
           "chapter": 1,
@@ -99177,7 +99177,7 @@
         {
           "chapter": 11,
           "citation": "6",
-          "sha256": "f7e989372ddf711903dd7de8f2ebf2eeca9d0e0e0e647fb1bf2ae87e7557fa20"
+          "sha256": "0528aad61a5a75880d91d0ba9f925b486ce3d48dd6b700ba93c3158dd582c3e0"
         },
         {
           "chapter": 11,
@@ -101857,10 +101857,10 @@
       "chapters": 13,
       "entries": 169,
       "continuations": 0,
-      "split_word_joins": 49,
-      "word_count": 25860,
-      "normalized_chars": 131359,
-      "word_sha256": "6ee88ff7fa22ba5dab1b61281ade8ea481f3cf1410697c9440098e4bdb1dbbb4",
+      "split_word_joins": 48,
+      "word_count": 25861,
+      "normalized_chars": 131360,
+      "word_sha256": "69952d1f9e5a3a0b72bc823e10f9fbd394d1c497c29b14c48c5bb187dd489dc7",
       "entry_sha256": [
         {
           "chapter": 1,
@@ -101905,7 +101905,7 @@
         {
           "chapter": 1,
           "citation": "10, &c.",
-          "sha256": "72a82e31649825166ddfb1434a2fc38437418f6e24dcf5e7c4daae5044894a65"
+          "sha256": "e621d4d04d3176701df5809ce1f9521dc9d1da201bf0d53956cfdd45ccfe8438"
         },
         {
           "chapter": 1,

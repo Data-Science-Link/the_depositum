@@ -108,11 +108,58 @@ def test_join_rule_splits_words_and_keeps_neighbors() -> None:
         "*A* *far*": "*Afar*",
         "*A* *dam*": "*Adam*",
         "*a* *re yours*": "*are yours*",
+        "*and a* *colt with her.*": "*and a colt with her.*",
+        "*As a* *vesture shalt thou change them*": "*As a vesture shalt thou change them*",
+        "*Though I be rude* *in speech*": "*Though I be rude in speech*",
         "**Hebrew** **Psa** **lm**": "**Hebrew Psalm**",
         "**Ve** **r.** **7–8** **.**": "**Ver. 7–8.**",
     }
     for source, expected in cases.items():
         assert join_emphasis(source, LEXICON) == expected
+
+
+def test_article_joins_a_known_word_and_keeps_a_rare_word() -> None:
+    """``a`` fuses a fragment of a lexicon word and stays apart from a rare word.
+
+    ``colt`` and ``vesture`` are real English words below the corpus lexicon
+    threshold. ``against`` and ``angels`` are lexicon words split after ``a``.
+    ``Achor`` and ``Achinoam`` are reviewed name splits below that threshold.
+    """
+    lexicon = LEXICON | frozenset({"against", "israel", "in", "ashamed"})
+    cases = {
+        "*and a* *colt with her.*": "*and a colt with her.*",
+        "*As a* *vesture shalt thou change them*": "*As a vesture shalt thou change them*",
+        "*Though I be rude* *in speech*": "*Though I be rude in speech*",
+        "*a* *gainst*": "*against*",
+        "*A* *ngels*": "*Angels*",
+        "*I* *srael*": "*Israel*",
+        "*a* *shamed*": "*ashamed*",
+        "*A* *chor.*": "*Achor.*",
+        "*A* *chinoam.*": "*Achinoam.*",
+        "*a* *bull*": "*a bull*",
+        "*I* *will*": "*I will*",
+    }
+    for source, expected in cases.items():
+        assert join_emphasis(source, lexicon) == expected
+
+
+def test_audited_false_fusions_stay_split() -> None:
+    """The three fusions found by the independent audit of PR #55 stay split."""
+    corinthians = (COMMENTARY_DIR / "Bible_Book_54_2_Corinthians_Commentary.md").read_text(
+        encoding="utf-8"
+    )
+    matthew = (COMMENTARY_DIR / "Bible_Book_47_Matthew_Commentary.md").read_text(encoding="utf-8")
+    hebrews = (COMMENTARY_DIR / "Bible_Book_65_Hebrews_Commentary.md").read_text(encoding="utf-8")
+    joshua = (COMMENTARY_DIR / "Bible_Book_06_Joshua_Commentary.md").read_text(encoding="utf-8")
+    samuel = (COMMENTARY_DIR / "Bible_Book_09_1_Samuel_Commentary.md").read_text(encoding="utf-8")
+    assert "*Though I be rude in speech*" in corinthians
+    assert "rudein" not in corinthians
+    assert "*and a colt with her.*" in matthew
+    assert "acolt" not in matthew
+    assert "*As a vesture shalt thou change them*" in hebrews
+    assert "avesture" not in hebrews
+    assert "*Achor.*" in joshua
+    assert "*Achinoam.*" in samuel
 
 
 def test_verse_markers_become_citations_without_dropping_words() -> None:

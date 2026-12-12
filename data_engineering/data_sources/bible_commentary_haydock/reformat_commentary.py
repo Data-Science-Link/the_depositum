@@ -32,9 +32,12 @@ Drop the space when:
   ``a`` / ``i`` / ``o`` after a real word (``waters``, ``they``, ``Juda``)
 * the left piece is one letter other than ``a`` / ``A`` / ``I`` (``Christ``)
 * the left piece is ``a`` / ``A`` / ``I`` and the right piece is not a lexicon
-  word (``Angels``, ``Israel``). If the right piece is a lexicon word the
-  space stays (``a bull``, ``I will``), unless the pair is in ``JOIN_PAIRS``
-  (``again``, ``Amen``, ``Afar``, ``Adam``, ``are``)
+  word, but the two pieces together are (``Angels``, ``Israel``, ``against``).
+  The space stays when the right piece is itself a lexicon word (``a bull``,
+  ``I will``), and when neither the right piece nor the concatenation is a
+  lexicon word (``a colt``, ``a vesture``). A reviewed fragment of a rare
+  name is still joined through ``JOIN_PAIRS`` (``Achor``, ``Achinoam``,
+  ``again``, ``Amen``, ``Afar``, ``Adam``, ``are``)
 * the concatenation is a lexicon word (``into``, ``sheep``, ``were``)
 * the pair is in ``JOIN_PAIRS`` (reviewed fragments such as ``or`` + ``kios``
   and long name splits such as ``Ocho`` + ``zath``)
@@ -46,7 +49,8 @@ Keep the space when:
 * the right piece is the one-letter word ``a``, ``i``, or ``o`` and the left
   piece is a real word (``to a man``, ``confessed a``)
 
-* the pair is in ``KEEP_PHRASES`` (reviewed two-word phrases)
+* the pair is in ``KEEP_PHRASES`` (reviewed two-word phrases such as
+  ``rude in``, ``a colt``, and ``a vesture``)
 * the left piece is a function word and the concatenation is not a lexicon
   word (``the dust``, ``but filii``), unless ``JOIN_PAIRS`` says otherwise
 * both pieces are lexicon words and the concatenation is not
@@ -229,6 +233,13 @@ KEEP_PHRASES = frozenset(
         ("tunc", "sentient"),
         ("dies", "unus"),
         ("servant", "abideth"),
+        # Audited false fusions. ``rude`` plus the word ``in``, and the
+        # article ``a`` plus a rare English word. The article rule below
+        # also keeps any other ``a`` / ``A`` / ``I`` plus a word whose
+        # concatenation is not in the lexicon.
+        ("rude", "in"),
+        ("a", "colt"),
+        ("a", "vesture"),
     }
 )
 
@@ -249,6 +260,11 @@ JOIN_PAIRS = frozenset(
         ("a", "gain"),
         ("a", "re"),
         ("a", "men"),
+        # Real names split after ``A``. The full word is below the lexicon
+        # threshold (``Achor`` occurs seven times; ``Achinoam`` never occurs
+        # as one token), so the article rule would otherwise keep the space.
+        ("a", "chor"),
+        ("a", "chinoam"),
         # Both pieces are at least four letters and are not lexicon words,
         # but they are one name or one word, reviewed in context.
         ("ocho", "zath"),
@@ -432,10 +448,17 @@ def join_decision(
         return True, "short-or-consonant-tail"
     if len(left_piece) == 1 and left_piece not in {"a", "A", "I"}:
         return True, "single-letter-left"
+    # ``a`` / ``A`` / ``I`` plus a fragment of a known word (``A`` + ``ngels``).
+    # A rare whole word stays separate (``a`` + ``colt``, ``a`` + ``vesture``):
+    # the concatenation is not a lexicon word. Joining whenever the right
+    # piece was unknown fused those two, and no other English word in the
+    # corpus. Rare names that are real splits are listed in ``JOIN_PAIRS``.
     if left_piece in {"a", "A", "I"}:
-        if not _known(lexicon, right_piece):
+        if _known(lexicon, right_piece):
+            return False, "article-or-I-word"
+        if _known(lexicon, concat):
             return True, "article-or-I-fragment"
-        return False, "article-or-I-word"
+        return False, "article-or-I-rare-word"
     if _known(lexicon, concat):
         return True, "concat-is-word"
     if pair[0] in FUNCTION_WORDS:
