@@ -32,10 +32,16 @@ format: markdown
 
 ## Chapter 1
 
-**4** *No greater grace.* That is, nothing that gives me greater joy and satisfaction. Ch.  
-**7** *Taking nothing of the Gentiles.* These ministers and preachers of the gospel, whom S. John recommends, took care, as S. Paul did, not to take any thing of the Gentiles, to whom they preached, lest they should be thought to preach to get money by it. But he puts Gaius in mind, that by assisting such men, he would become a fellow labourer in the gospel, and have a share in their reward. Wi.  
-**9** **Ver.** **9–10** **.** *Diotrephes … doth not receive us*, nor those we recommend, but prattles and talks against me. We know no more of this man, nor of Demetrius, of whom S. John gives so favourable a character. Wi.—It seemeth, saith Ven. Bede, that he was an arch heretic, or proud sect master—υπομνησω. I will rebuke them, and make them known to be wicked. Bede.  
-**14** This was a very usual salutation among the Jews, by which they wished every possible blessing might come upon their friends they thus saluted. Menochius.  
+### 3 John 1:4
+*No greater grace.* That is, nothing that gives me greater joy and satisfaction. Ch.
+
+### 3 John 1:7
+*Taking nothing of the Gentiles.* These ministers and preachers of the gospel, whom S. John recommends, took care, as S. Paul did, not to take any thing of the Gentiles, to whom they preached, lest they should be thought to preach to get money by it. But he puts Gaius in mind, that by assisting such men, he would become a fellow labourer in the gospel, and have a share in their reward. Wi.
+
+### 3 John 1:9–10
+*Diotrephes … doth not receive us*, nor those we recommend, but prattles and talks against me. We know no more of this man, nor of Demetrius, of whom S. John gives so favourable a character. Wi.—It seemeth, saith Ven. Bede, that he was an arch heretic, or proud sect master—υπομνησω. I will rebuke them, and make them known to be wicked. Bede.
+
+### 3 John 1:14
+This was a very usual salutation among the Jews, by which they wished every possible blessing might come upon their friends they thus saluted. Menochius.
 
 ---
-
