@@ -20,10 +20,6 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: factory-site-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   factory-site:
     permissions:
