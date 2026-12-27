@@ -20,13 +20,14 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: factory-site-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   factory-site:
-    uses: Data-Science-Link/software_factory_template/.github/workflows/reusable-factory-site.yml@v0.1.3
+    permissions:
+      contents: read
+      id-token: write
+      issues: read
+      pages: write
+    uses: Data-Science-Link/software_factory_template/.github/workflows/reusable-factory-site.yml@v0.1.4
     secrets: inherit
     with:
-      factory_ref: v0.1.3
+      factory_ref: v0.1.4
